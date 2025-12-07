@@ -1,0 +1,584 @@
+/* ============================================================
+   VARIÁVEIS DE TEMA — Facilita troca de cores e manutenção
+   ============================================================ */
+:root {
+  --cor-fundo: #0b0b0b;
+  --cor-fundo-sidebar: #0d0d0d;
+  --cor-borda: #1f1f1f;
+  --cor-texto: #f2f2f2;
+  --cor-titulo: #ff4b4b;
+  --cor-vermelho-uchiha: #b30000;
+}
+
+/* Rolagem suave ao clicar nos links do menu */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   RESET GLOBAL — Remove estilos padrão inconsistentes
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   TIPOGRAFIA E FUNDO PRINCIPAL
+   ============================================================ */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL — Sidebar + Conteúdo
+   ============================================================ */
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  width: 260px;
+  background: var(--cor-fundo-sidebar);
+  border-right: 1px solid var(--cor-borda);
+  padding: 24px 20px;
+}
+
+/* Logo dentro da sidebar */
+.logo {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.logo h1 {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+/* ---------- MENU DA SIDEBAR ---------- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu a {
+  color: #d4d4d4;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  background: var(--cor-vermelho-uchiha);
+  color: #ffffff;
+  padding-left: 18px;
+}
+
+/* Controle do menu mobile (checkbox escondido) */
+.menu-toggle {
+  display: none;
+}
+
+/* Ícone do menu hambúrguer — só aparece no mobile */
+.menu-icone {
+  display: none;
+}
+
+/* ============================================================
+   ÁREA PRINCIPAL
+   ============================================================ */
+.conteudo {
+  flex: 1;
+  padding: 32px 40px;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+section h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: var(--cor-titulo); /* título em vermelho */
+}
+
+section p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+/* Subtítulos da história */
+.texto-historia h3 {
+  font-size: 18px;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+/* ============================================================
+   HERO — Card grande de introdução
+   ============================================================ */
+.hero {
+  background: radial-gradient(
+      circle at top,
+      rgba(255, 75, 75, 0.2),
+      transparent 60%
+    ),
+    #111111;
+  border-radius: 16px;
+  padding: 24px 24px 28px;
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.hero h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+
+.botao-hero {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--cor-vermelho-uchiha);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: 0.2s;
+}
+
+.botao-hero:hover {
+  background: var(--cor-vermelho-uchiha);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(179, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   GRID DE PERSONAGENS (CARDS)
+   ============================================================ */
+.grade-personagens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-personagem {
+  background: #181818;
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1px solid #2b2b2b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+}
+
+.card-personagem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+  border-color: var(--cor-titulo);
+}
+
+.foto-personagem {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #2b2b2b;
+}
+
+.card-personagem h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card-personagem p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* agrupa as tags em uma linha flexível */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cor-vermelho-uchiha);
+  font-size: 12px;
+}
+
+/* ============================================================
+   SHARINGAN — CÍRCULOS ANIMADOS
+   ============================================================ */
+.grade-sharingan {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.card-sharingan {
+  text-align: center;
+}
+
+.card-sharingan img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cor-vermelho-uchiha);
+  box-shadow: 0 0 15px rgba(179, 0, 0, 0.4);
+  transition: 0.3s;
+}
+
+.card-sharingan img:hover {
+  transform: scale(1.12) rotate(5deg);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+.card-sharingan p {
+  margin-top: 8px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   LINHA DO TEMPO
+   ============================================================ */
+.timeline {
+  position: relative;
+  margin: 40px 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--cor-vermelho-uchiha);
+}
+
+.evento {
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.evento::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--cor-vermelho-uchiha);
+  border-radius: 50%;
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+.evento h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: var(--cor-titulo);
+}
+
+.evento ul {
+  list-style: disc;
+  margin-left: 18px;
+}
+
+.evento li {
+  font-size: 14px;
+  color: #d6d6d6;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   FICHA NINJA (CARD GRANDE HORIZONTAL)
+   ============================================================ */
+.ficha-personagem {
+  display: flex;
+  gap: 30px;
+  background: #111;
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 40px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.ficha-imagem img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--cor-vermelho-uchiha);
+}
+
+.ficha-info h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: var(--cor-titulo);
+}
+
+.ficha-info .descricao {
+  font-size: 15px;
+  color: #ddd;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stat span {
+  font-size: 14px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.barra {
+  width: 100%;
+  height: 10px;
+  background: #333;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra div {
+  height: 100%;
+  background: var(--cor-vermelho-uchiha);
+  border-radius: 999px;
+  transition: 0.6s;
+}
+
+.stat:hover .barra div {
+  opacity: 0.8;
+}
+/* Torna o card inteiramente clicável */
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+/* ================================
+   SEÇÃO DE JUTSUS — Cards vermelhos
+   ================================ */
+
+.grade-jutsus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.card-jutsu {
+  background: #161616;
+  border: 1px solid #2b2b2b;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: 0.25s;
+}
+
+.card-jutsu h3 {
+  color: var(--cor-titulo);
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.card-jutsu .rank {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cor-vermelho-uchiha);
+}
+
+.card-jutsu p {
+  font-size: 14px;
+  color: #d6d6d6;
+  line-height: 1.5;
+}
+
+/* Efeito hover */
+.card-jutsu:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-titulo);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+}
+/* ================================
+   SEÇÃO FINAL — SOBRE O PROJETO
+   ================================ */
+
+#sobre-projeto {
+  margin-top: 40px;
+}
+
+#sobre-projeto p {
+  max-width: 700px;
+  margin-bottom: 18px;
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.sobre-card {
+  background: #151515;
+  border-radius: 14px;
+  border: 1px solid var(--cor-borda);
+  padding: 16px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: 0.2s;
+}
+
+.sobre-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.sobre-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #dcdcdc;
+}
+
+/* Efeito no hover */
+.sobre-card:hover {
+  border-color: var(--cor-titulo);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsivo da grade Sobre o Projeto */
+@media (max-width: 900px) {
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .grade-jutsus {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   RESPONSIVIDADE — MOBILE (até 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Sidebar vira barra superior */
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .logo {
+    margin-bottom: 0;
+  }
+
+  .conteudo {
+    padding: 20px 16px;
+  }
+
+  /* Ícone do menu aparece no mobile */
+  .menu-icone {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+  }
+
+  /* Menu vira dropdown abaixo da barra */
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--cor-fundo-sidebar);
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  /* Quando clica no ícone → mostra menu */
+  .menu-toggle:checked ~ .menu {
+    display: flex;
+  }
+
+  /* Links do menu no mobile ocupam a largura toda */
+  .menu a {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  /* Cards de personagens: 1 por linha */
+  .grade-personagens {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sharingans: 2 por linha */
+  .grade-sharingan {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+  }
+
+  /* Ficha ninja fica em coluna */
+  .ficha-personagem {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ficha-imagem img {
+    width: 200px;
+    height: 200px;
+  }
+}
